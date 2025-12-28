@@ -1,0 +1,79 @@
+[
+    {
+        "category": "upcoming",
+        "items": [
+            {
+                "id": "u1",
+                "title": "Solo Leveling Season 2",
+                "image": "https://m.media-amazon.com/images/M/MV5BMmMxNzMzOGItOTBjZS00OTg2LWE3ZDYtOTQ5MTcxYTAzMmRhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                "platform": "Crunchyroll",
+                "language": "Telugu Dub",
+                "format": "TV Series",
+                "releaseDate": "2025-01-07T10:00:00",
+                "link": "post.html"
+            },
+            {
+                "id": "u2",
+                "title": "Pushpa: The Anime",
+                "image": "https://m.media-amazon.com/images/M/MV5BN2RjZDJhYzUtOTQ5Yy00OWM3LWE5ZDctM2IxYmU5NWI0NmIyXkEyXkFqcGdeQXVyMTA3MDk2NDg2._V1_FMjpg_UX1000_.jpg",
+                "platform": "Netflix",
+                "language": "Original Telugu",
+                "format": "Movie",
+                "releaseDate": "2025-02-14T18:00:00",
+                "link": "post.html"
+            }
+        ]
+    },
+    {
+        "category": "weekly",
+        "items": [
+            {
+                "id": "w1",
+                "title": "One Piece",
+                "image": "https://m.media-amazon.com/images/M/MV5BODcwNWE3OTMtMDc3MS00NDFjLWE1OTAtNDU3NjgxODMxY2UyXkEyXkFqcGdeQXVyNTAyODkwOQ@@._V1_FMjpg_UX1000_.jpg",
+                "platform": "Crunchyroll",
+                "language": "Telugu Sub",
+                "format": "TV Series",
+                "releaseDate": "2025-01-05T09:30:00",
+                "startingEpisode": 1,
+                "totalEpisodes": 1100,
+                "currentEpisode": 1092,
+                "episodesPerWeek": 1,
+                "link": "post.html"
+            },
+            {
+                "id": "w2",
+                "title": "Shangri-La Frontier",
+                "image": "https://m.media-amazon.com/images/M/MV5BZjY5MjUxNjMtODY5ZC00ZjJhLWJjMDktYmEyZThiNmYzOTQzXkEyXkFqcGdeQXVyMTM1NjM2ODg1._V1_FMjpg_UX1000_.jpg",
+                "platform": "Crunchyroll",
+                "language": "Telugu Dub",
+                "format": "TV Series",
+                "releaseDate": "2025-01-04T17:00:00",
+                "startingEpisode": 1,
+                "totalEpisodes": 24,
+                "currentEpisode": 18,
+                "episodesPerWeek": 1,
+                "link": "post.html"
+            }
+        ]
+    },
+    {
+        "category": "tv_shows",
+        "items": [
+            {
+                "id": "t1",
+                "title": "Pokemon Horizons",
+                "image": "https://m.media-amazon.com/images/M/MV5BMjYxMmNhNjItZTZhZC00MGEzLWIxNjktM2FiMzQ1GFk0YzEzXkEyXkFqcGdeQXVyMTc3MjY3NTY@._V1_FMjpg_UX1000_.jpg",
+                "platform": "ETV Bal Bharat",
+                "language": "Telugu Dub",
+                "format": "TV Show",
+                "releaseDate": "2025-01-03T16:00:00",
+                "startingEpisode": 500,
+                "totalEpisodes": 545,
+                "currentEpisode": 512,
+                "episodesPerWeek": 2,
+                "link": "post.html"
+            }
+        ]
+    }
+]

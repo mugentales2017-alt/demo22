@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule - TADB</title>
+    <meta name="description"
+        content="Stay updated with the latest Telugu anime schedules, upcoming releases, and weekly episodes.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="schedule.css">
+</head>
+
+<body>
+
+    <!-- Bulb Theme Switcher -->
+    <div class="bulb-container">
+        <div class="wire"></div>
+        <div class="bulb">
+            <div class="filaments"></div>
+        </div>
+        <span class="bulb-hint" id="bulbHint">Use me for Light Mode</span>
+        <div class="switch-cord" id="themeCord">
+            <div class="handle"></div>
+            <span class="cord-hint">Click here</span>
+        </div>
+    </div>
+
+    <!-- Side Navigation -->
+    <!-- Side Navigation -->
+    <div class="side-nav-wrapper">
+        <button class="side-menu-btn" aria-label="Toggle Menu">
+            <span class="btn-text">MENU</span>
+            <span class="btn-arrow"><i class="fas fa-rocket"></i></span>
+        </button>
+
+        <div class="side-menu-items">
+            <a href="index.html" class="side-nav-item" data-angle="-10">
+                <span>Home</span>
+            </a>
+            <a href="#" class="side-nav-item" data-angle="25">
+                <span>About</span>
+            </a>
+            <a href="creators.html" class="side-nav-item" data-angle="60">
+                <span>Creators</span>
+            </a>
+            <a href="cast-crew.html" class="side-nav-item" data-angle="95">
+                <span>Cast</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Schedule Hero -->
+    <header class="schedule-hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Anime <span class="highlight">Schedule</span></h1>
+            <p class="hero-subtitle">Track your favorite Telugu dubbed anime releases. Never miss an episode.</p>
+        </div>
+        <div class="hero-overlay-gradient"></div>
+        <!-- Optional animated elements could go here -->
+    </header>
+
+    <!-- Main Content -->
+    <main class="schedule-main">
+
+        <!-- Upcoming Section -->
+        <section class="schedule-section" id="upcomingSection">
+            <div class="container">
+                <div class="section-header-row">
+                    <h2><i class="fas fa-rocket highlight"></i> Upcoming Releases</h2>
+                    <div class="header-line"></div>
+                </div>
+                <div class="schedule-grid" id="upcomingGrid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Section -->
+        <section class="schedule-section alternate-bg" id="weeklySection">
+            <div class="container">
+                <div class="section-header-row">
+                    <h2><i class="fas fa-clock highlight"></i> Weekly Airing</h2>
+                    <div class="header-line"></div>
+                </div>
+                <div class="schedule-grid" id="weeklyGrid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TV Shows Section -->
+        <section class="schedule-section" id="tvShowsSection">
+            <div class="container">
+                <div class="section-header-row">
+                    <h2><i class="fas fa-tv highlight"></i> TV Schedule</h2>
+                    <div class="header-line"></div>
+                </div>
+                <div class="schedule-grid" id="tvShowsGrid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="copyright">
+            <p>&copy; 2025 TADB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="schedule.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

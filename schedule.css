@@ -1,0 +1,509 @@
+/* Schedule Page Styles */
+.schedule-hero {
+    position: relative;
+    padding: 100px 0 80px;
+    background: radial-gradient(circle at center, rgba(19, 57, 120, 0.25), var(--bg-dark) 80%);
+    text-align: center;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.schedule-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.5;
+    mask-image: radial-gradient(circle, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle, black 30%, transparent 80%);
+    pointer-events: none;
+}
+
+.schedule-main {
+    min-height: 60vh;
+}
+
+.schedule-section {
+    padding: 60px 0;
+}
+
+.schedule-section.alternate-bg {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.section-header-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.section-header-row h2 {
+    white-space: nowrap;
+    font-size: 24px;
+    color: var(--text-white);
+}
+
+.header-line {
+    height: 1px;
+    background: linear-gradient(90deg, var(--glass-border), transparent);
+    width: 100%;
+}
+
+.schedule-grid {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 20px;
+    scroll-behavior: smooth;
+    /* Hide scrollbar but keep functionality */
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border) transparent;
+}
+
+.schedule-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.schedule-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.schedule-grid::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.schedule-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* Schedule Card Redesign */
+.schedule-card {
+    display: flex;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    /* Fixed width for horizontal scroll */
+    min-width: 380px;
+    max-width: 380px;
+    height: 280px;
+    flex-shrink: 0;
+}
+
+.schedule-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Poster - 2:3 Ratio */
+.schedule-poster {
+    width: 160px;
+    /* Wider poster */
+    flex-shrink: 0;
+    position: relative;
+    background: #000;
+    /* Fallback for transparency/loading */
+}
+
+.schedule-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: var(--transition);
+}
+
+.schedule-card:hover .schedule-poster img {
+    opacity: 1;
+}
+
+/* Content Area - Scrollable for overflow content */
+.schedule-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    gap: 15px;
+    /* Custom scrollbar for content */
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border) transparent;
+}
+
+.schedule-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.schedule-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.schedule-content::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 2px;
+}
+
+.schedule-content::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+
+
+/* Header Group: Natural height */
+.schedule-header-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+/* Header Group: Tags & Title - Deprecated but keeping for structure until fully migrated if needed */
+
+.schedule-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-grey);
+    text-transform: uppercase;
+}
+
+.tag.upcoming {
+    background: rgba(255, 215, 0, 0.15);
+    color: var(--accent-color);
+}
+
+.tag.live {
+    background: rgba(255, 0, 0, 0.15);
+    color: #ff4757;
+}
+
+.tag.platform {
+    border: 1px solid var(--glass-border);
+    background: transparent;
+}
+
+.schedule-title {
+    font-size: 18px;
+    /* Larger title */
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text-white);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Meta Data Grid - Prevents cutting */
+.schedule-meta {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    /* Stack for safety, or 2 cols if space allows */
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-grey);
+    margin: 0;
+}
+
+/* If wide enough, use 2 columns */
+@media (min-width: 400px) {
+    .schedule-meta {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-grey);
+}
+
+.meta-item i {
+    color: var(--accent-color);
+    width: 14px;
+    text-align: center;
+}
+
+/* Footer Group: Natural flow at bottom */
+.schedule-footer-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 12px;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.countdown-timer {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-color);
+    background: rgba(19, 57, 120, 0.15);
+    /* Subtler bg */
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(19, 57, 120, 0.3);
+    width: 100%;
+}
+
+.episode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.episode-info {
+    font-size: 10px;
+    color: var(--text-grey);
+    text-align: center;
+    padding: 6px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 8px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+
+.ep-btn {
+    min-width: 32px;
+    height: 32px;
+    font-size: 11px;
+    background: var(--bg-dark);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    color: var(--text-grey);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    /* Prevent squishing */
+}
+
+.ep-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Already watched episodes - Green */
+.ep-btn.watched {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+    border-color: rgba(76, 175, 80, 0.4);
+}
+
+/* Currently airing today - Red/Live */
+.ep-btn.airing-now {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+    border-color: rgba(244, 67, 54, 0.5);
+    animation: pulse 2s infinite;
+}
+
+/* Next episode coming soon - Yellow/Orange */
+.ep-btn.next-episode {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border-color: rgba(255, 193, 7, 0.5);
+}
+
+/* Future episodes - Default grey */
+.ep-btn.future {
+    background: rgba(158, 158, 158, 0.1);
+    color: var(--text-grey);
+    border-color: var(--glass-border);
+}
+
+/* Dots indicator */
+.ep-btn.dots {
+    background: transparent;
+    border: none;
+    color: var(--text-grey);
+    cursor: default;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(244, 67, 54, 0);
+    }
+}
+
+/* Light Mode Overrides for Schedule */
+[data-theme="light"] .schedule-hero {
+    background: radial-gradient(circle at center, rgba(19, 57, 120, 0.08), #f8f9fa 80%);
+}
+
+[data-theme="light"] .schedule-section.alternate-bg {
+    background: rgba(19, 57, 120, 0.03);
+}
+
+[data-theme="light"] .schedule-card {
+    background: #fff;
+    border-color: rgba(19, 57, 120, 0.15);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .schedule-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 40px rgba(19, 57, 120, 0.2);
+}
+
+[data-theme="light"] .schedule-title {
+    color: #1a1a1a;
+}
+
+[data-theme="light"] .schedule-meta {
+    color: #555;
+}
+
+[data-theme="light"] .meta-item {
+    color: #555;
+}
+
+[data-theme="light"] .meta-item i {
+    color: var(--primary-color);
+}
+
+[data-theme="light"] .tag {
+    background: rgba(19, 57, 120, 0.08);
+    color: #444;
+    border: none;
+}
+
+[data-theme="light"] .tag.upcoming {
+    background: rgba(255, 193, 7, 0.15);
+    color: #f57c00;
+    font-weight: 800;
+}
+
+[data-theme="light"] .tag.live {
+    background: rgba(244, 67, 54, 0.12);
+    color: #d32f2f;
+    font-weight: 800;
+}
+
+[data-theme="light"] .tag.platform {
+    border: 1px solid rgba(19, 57, 120, 0.2);
+    background: rgba(19, 57, 120, 0.05);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+[data-theme="light"] .countdown-timer {
+    background: rgba(19, 57, 120, 0.08);
+    border-color: rgba(19, 57, 120, 0.2);
+    color: var(--primary-color);
+}
+
+[data-theme="light"] .schedule-footer-group {
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .ep-btn {
+    background: #f5f5f5;
+    border-color: rgba(19, 57, 120, 0.15);
+    color: #444;
+}
+
+[data-theme="light"] .ep-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+[data-theme="light"] .ep-btn.watched {
+    background: rgba(76, 175, 80, 0.15);
+    color: #2e7d32;
+    border-color: rgba(76, 175, 80, 0.3);
+    font-weight: 700;
+}
+
+[data-theme="light"] .ep-btn.airing-now {
+    background: rgba(244, 67, 54, 0.15);
+    color: #c62828;
+    border-color: rgba(244, 67, 54, 0.4);
+    font-weight: 700;
+}
+
+[data-theme="light"] .ep-btn.next-episode {
+    background: rgba(255, 193, 7, 0.2);
+    color: #f57c00;
+    border-color: rgba(255, 193, 7, 0.5);
+    font-weight: 700;
+}
+
+[data-theme="light"] .ep-btn.future {
+    background: #f5f5f5;
+    color: #999;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .ep-btn.dots {
+    background: transparent;
+    border: none;
+    color: #999;
+}
+
+[data-theme="light"] .episode-info {
+    color: #666;
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .schedule-grid::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .schedule-grid::-webkit-scrollbar-thumb {
+    background: rgba(19, 57, 120, 0.3);
+}
+
+[data-theme="light"] .schedule-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+[data-theme="light"] .schedule-content::-webkit-scrollbar-thumb {
+    background: rgba(19, 57, 120, 0.2);
+}
+
+[data-theme="light"] .schedule-content::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
